@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Quality Intelligence</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <div><strong>Coffee Quality</strong><small>INTELLIGENCE PLATFORM</small></div>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <div class="nav-item active" data-page="dashboard">▦ &nbsp; Executive Dashboard</div>
+    <div class="nav-item" data-page="batches">▤ &nbsp; Batch Inspections</div>
+    <div class="nav-label">SYSTEM</div>
+    <div class="nav-item" data-page="monitoring">◉ &nbsp; Quality Monitoring</div>
+    <div class="sidebar-note">
+      <strong>COFFEE QUALITY INTELLIGENCE</strong><br>
+      A traceability and inspection platform for coffee batch operations.
+      <br><br>Version 2.0 · Vercel Serverless
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="page-section active" id="dashboardPage">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Overview / Dashboard</div>
+          <h1>Executive Dashboard</h1>
+          <div class="subtitle">Monitor coffee batch inspections and quality outcomes.</div>
+        </div>
+        <div class="live"><span class="dot"></span> Database connection monitored</div>
+      </header>
+
+      <div class="section-title">Quality Overview</div>
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-top">Pass rate <span class="stat-icon">%</span></div>
+          <div class="stat-number" id="passRate">—</div>
+          <div class="stat-caption">Overall quality approval rate</div>
+        </div>
+        <div class="stat"><div class="stat-top">Total batches <span class="stat-icon">▤</span></div><div class="stat-number" id="totalCount">—</div><div class="stat-caption">Recorded inspections</div></div>
+        <div class="stat"><div class="stat-top">Passed <span class="stat-icon">✓</span></div><div class="stat-number" id="passedCount">—</div><div class="stat-caption">Approved quality status</div></div>
+        <div class="stat"><div class="stat-top">Needs review <span class="stat-icon">◷</span></div><div class="stat-number" id="reviewCount">—</div><div class="stat-caption">Requires further assessment</div></div>
+        <div class="stat"><div class="stat-top">Failed <span class="stat-icon">!</span></div><div class="stat-number" id="failedCount">—</div><div class="stat-caption">Did not pass inspection</div></div>
+      </section>
+    </section>
+
+    <section class="page-section" id="batchesPage">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Batch Inspection Records</h2><p>Manage and review your coffee batch inspection data.</p></div>
+          <button class="primary" id="newBatchButton">+ Register New Batch</button>
+        </div>
+
+        <div class="form-panel" id="batchFormPanel">
+          <h2 id="formTitle" style="font-size:15px;margin:0 0 17px">Register a new batch</h2>
+          <form id="batchForm">
+            <div class="form-grid">
+              <div class="field"><label for="batch_code">Batch code *</label><input id="batch_code" maxlength="30" required placeholder="Example: CB-004"></div>
+              <div class="field"><label for="coffee_origin">Coffee origin *</label><input id="coffee_origin" maxlength="120" required placeholder="Example: West Java, Indonesia"></div>
+              <div class="field"><label for="processing_method">Processing method *</label><input id="processing_method" maxlength="80" required placeholder="Example: Washed, Natural, Honey"></div>
+              <div class="field"><label for="inspection_date">Inspection date *</label><input id="inspection_date" type="date" required></div>
+              <div class="field"><label for="quality_status">Quality status *</label><select id="quality_status" required><option value="">Select status</option><option>Passed</option><option>Needs Review</option><option>Failed</option></select></div>
+              <div class="field full"><label for="notes">Inspection notes</label><textarea id="notes" maxlength="1000" placeholder="Add observations or inspection notes..."></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="primary" type="submit" id="saveButton">Save batch</button>
+              <button class="secondary" type="button" id="cancelButton">Cancel</button>
+            </div>
+            <div class="message" id="formMessage"></div>
+          </form>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search batch code, origin or method...">
+          <select id="statusFilter">
+            <option value="">All quality statuses</option>
+            <option value="Passed">Passed</option>
+            <option value="Needs Review">Needs Review</option>
+            <option value="Failed">Failed</option>
+          </select>
+          <button class="secondary" id="refreshButton">↻ Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Batch code</th><th>Origin</th><th>Processing</th><th>Inspection date</th><th>Quality status</th><th>Notes</th><th>Actions</th></tr></thead>
+            <tbody id="batchTable"><tr><td colspan="7" class="empty">Loading inspection records...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="message" id="tableMessage"></div>
+      </section>
+    </section>
+
+    <section class="page-section" id="monitoringPage">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Analytics / Quality Intelligence</div>
+          <h1>Quality Monitoring</h1>
+          <div class="subtitle">Analyze coffee quality performance across origins and processing methods.</div>
+        </div>
+        <button class="secondary" id="refreshMonitoringButton">Refresh Analytics</button>
+      </header>
+
+      <div class="section-title">Quality Distribution</div>
+
+      <div class="monitor-grid">
+        <div class="monitor-card">
+          <h2>Inspection Outcomes</h2>
+          <p>Distribution of recorded quality statuses.</p>
+          <div id="distributionChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Quality by Coffee Origin</h2>
+          <p>Compare inspection outcomes across coffee origins.</p>
+          <div id="originChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Quality by Processing Method</h2>
+          <p>Compare outcomes across processing methods.</p>
+          <div id="methodChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Inspection Trends</h2>
+          <p>Track inspection outcomes over time.</p>
+          <div id="trendChart"></div>
+        </div>
+      </div>
+
+      <div class="monitor-card" style="margin-top:20px">
+        <h2>Quality Performance Insights</h2>
+        <p>Observations generated from the inspection database.</p>
+        <div id="qualityInsights"></div>
+      </div>
+
+      <div class="monitor-message" id="monitoringMessage"></div>
+    </section>
+
+    <div class="footer">Coffee Quality Intelligence · Batch traceability and inspection management</div>
+  </main>
+</div>
+
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
